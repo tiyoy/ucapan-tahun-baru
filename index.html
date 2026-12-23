@@ -302,14 +302,28 @@
     let isPlaying = false;
     let userPaused = false; // pengguna menjeda sendiri: jangan nyalakan lagi otomatis
 
-    function startMusic() {
+    let playPending = false;
+    function startMusic(attempt = 0) {
       if (isPlaying || userPaused) return Promise.resolve(false);
+      if (playPending) return Promise.resolve(false);
+      playPending = true;
       return bgm.play().then(() => {
+        playPending = false;
         isPlaying = true;
         musicBtn.textContent = "Jeda musik";
         removeAutoStart();
         return true;
-      }).catch(() => false); // diblokir browser: tunggu sentuhan pertama
+      }).catch(() => {
+        playPending = false;
+        // Kadang percobaan pertama gagal (audio belum siap / izin sentuhan
+        // belum terbaca). Coba lagi beberapa kali selagi izin sentuhan
+        // pengguna masih berlaku, supaya tidak perlu klik kedua.
+        if (attempt < 6 && !userPaused) {
+          return new Promise((resolve) =>
+            setTimeout(() => resolve(startMusic(attempt + 1)), 350));
+        }
+        return false;
+      });
     }
 
     function toggleMusic() {
@@ -330,7 +344,10 @@
     // Musik langsung dicoba nyala saat halaman dibuka. Browser HP umumnya
     // memblokir suara otomatis sebelum ada sentuhan, jadi bila diblokir,
     // musik menyala pada sentuhan/klik/tekan tombol pertama di mana pun.
-    const autoStartEvents = ["pointerdown", "touchstart", "keydown"];
+    // Catatan: izin suara browser diberikan pada pointerup/touchend/click,
+    // BUKAN pointerdown/touchstart — itu sebabnya musik sebelumnya baru
+    // menyala setelah klik kedua di sembarang area.
+    const autoStartEvents = ["pointerup", "touchend", "click", "keydown"];
     function autoStart() { startMusic(); }
     function removeAutoStart() {
       autoStartEvents.forEach((ev) => window.removeEventListener(ev, autoStart));
@@ -814,6 +831,7 @@
       requestAnimationFrame(render);
     }
     window.addEventListener("card-open", startAnimation);
+    window.addEventListener("card-open", () => startMusic());
     if (!new URLSearchParams(location.search).get("name")) startAnimation();
   </script>
 
