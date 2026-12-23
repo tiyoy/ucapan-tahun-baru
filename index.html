@@ -802,7 +802,19 @@
       requestAnimationFrame(render);
     }
 
-    requestAnimationFrame(render);
+    // Mode penerima (ada nama di tautan): animasi di belakang amplop
+    // TIDAK berjalan dulu. Animasi baru mulai dari awal saat tombol
+    // "Buka kartu" ditekan. Mode pembuat kartu langsung berjalan.
+    let animationStarted = false;
+    function startAnimation() {
+      if (animationStarted) return;
+      animationStarted = true;
+      startTime = performance.now();
+      lastTime = startTime;
+      requestAnimationFrame(render);
+    }
+    window.addEventListener("card-open", startAnimation);
+    if (!new URLSearchParams(location.search).get("name")) startAnimation();
   </script>
 
   <script>
@@ -870,6 +882,8 @@
         opener.classList.remove("hidden");
         opener.addEventListener("click", () => {
           if (opener.classList.contains("opening")) return;
+          window.dispatchEvent(new Event("card-open"));
+          showQuote(currentQuote());
           opener.classList.add("opening");
           setTimeout(() => opener.classList.add("hidden"), reduceMotion ? 60 : 1250);
         });
@@ -878,7 +892,7 @@
         showSignature(nameParam);
         document.title = "Selamat Tahun Baru 2027 \u2014 dari " + nameParam;
       }
-      showQuote(currentQuote());
+      if (!nameParam) showQuote(currentQuote());
 
       document.getElementById("random-btn").addEventListener("click", () => {
         customQuote = "";
