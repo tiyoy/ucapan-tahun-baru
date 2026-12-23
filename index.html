@@ -8,7 +8,10 @@
   <meta property="og:title" content="Selamat Tahun Baru 2027" />
   <meta property="og:description" content="Ada kartu ucapan Tahun Baru 2027 untukmu — buka untuk melihat kata mutiaranya, lengkap dengan kembang api dan musik." />
   <meta property="og:url" content="https://tiyoy.github.io/ucapan-tahun-baru/" />
-  <meta property="og:image" content="https://tiyoy.github.io/ucapan-tahun-baru/og-image.png" />
+  <meta property="og:image" content="https://tiyoy.github.io/ucapan-tahun-baru/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#040711" />
   <title>Selamat Tahun Baru 2027</title>
@@ -189,24 +192,43 @@
     const musicBtn = document.getElementById("music-btn");
 
     let isPlaying = false;
+    let userPaused = false; // pengguna menjeda sendiri: jangan nyalakan lagi otomatis
+
+    function startMusic() {
+      if (isPlaying || userPaused) return Promise.resolve(false);
+      return bgm.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "Jeda musik";
+        removeAutoStart();
+        return true;
+      }).catch(() => false); // diblokir browser: tunggu sentuhan pertama
+    }
+
     function toggleMusic() {
       if (!isPlaying) {
-        bgm.play().then(() => {
-          isPlaying = true;
-          musicBtn.textContent = "Jeda musik";
-        }).catch(() => {
-          musicBtn.textContent = "Lagu tidak ditemukan";
+        userPaused = false;
+        startMusic().then((ok) => {
+          if (!ok) musicBtn.textContent = "Lagu tidak ditemukan";
         });
       } else {
         bgm.pause();
         isPlaying = false;
+        userPaused = true;
         musicBtn.textContent = "Putar musik";
       }
     }
     musicBtn.addEventListener("click", toggleMusic);
-    window.addEventListener("touchstart", () => {
-      if (!isPlaying) toggleMusic();
-    }, { once: true });
+
+    // Musik langsung dicoba nyala saat halaman dibuka. Browser HP umumnya
+    // memblokir suara otomatis sebelum ada sentuhan, jadi bila diblokir,
+    // musik menyala pada sentuhan/klik/tekan tombol pertama di mana pun.
+    const autoStartEvents = ["pointerdown", "touchstart", "keydown"];
+    function autoStart() { startMusic(); }
+    function removeAutoStart() {
+      autoStartEvents.forEach((ev) => window.removeEventListener(ev, autoStart));
+    }
+    autoStartEvents.forEach((ev) => window.addEventListener(ev, autoStart));
+    startMusic();
 
     let WIDTH = window.innerWidth;
     let HEIGHT = window.innerHeight;
