@@ -1,14 +1,11 @@
 # Kartu Ucapan Selamat Tahun Baru 2027
 
-Hasil modifikasi dari dua repo:
-
-- Basis tampilan: https://github.com/Michael-octova-kambey/Tahun_baru
-  (angka 2027 dan kembang api meriah). Teks "Happy New Year" diganti
-  "Selamat Tahun Baru", dan dua gelas sampanye diganti dua terompet tahun baru.
-- Fitur & lagu: https://github.com/robmanihuruk-srgh/UcapanTahunBaru
-  (input nama pengirim, kata mutiara acak, bagikan kartu, dan lagu
-  `Music_NewYear.mp4` — trek audionya disematkan langsung di
-  `index.html` agar tetap bunyi walau dibuka sebagai berkas tunggal).
+Kartu ucapan digital interaktif untuk menyambut Tahun Baru 2027.
+Halaman ini menampilkan animasi angka 3D "2027", kembang api, dan
+terompet tahun baru di atas latar malam berbintang, lengkap dengan
+kata mutiara, nama pengirim, musik, serta tombol untuk membagikan
+kartu melalui WhatsApp. Tautan yang dibagikan berisi nama dan ucapan,
+sehingga penerima langsung melihat kartu khusus untuknya saat dibuka.
 
 ## Cara pakai
 
@@ -21,6 +18,7 @@ Hasil modifikasi dari dua repo:
    mengikuti alamat hosting tempat halaman dibuka, contoh:
    - Vercel: `https://ucapan-tahun-baru.vercel.app/?name=Tiyoy&v=1`
    - GitHub Pages: `https://tiyoy.github.io/ucapan-tahun-baru/?name=Tiyoy&v=1`
+  (dipakai juga sebagai alamat cadangan saat berkas dibuka lokal)
 
    (`v` = nomor kata mutiara; kata mutiara sendiri memakai `q=...`.)
 5. Penerima membuka tautan itu: editor tersembunyi, yang tampil
@@ -35,3 +33,4 @@ di domain itu) atau repo GitHub Pages baru.
 
 - `index.html` — seluruh halaman + lagu tersemat (satu berkas, ±360 KB)
 - `lagu-tahun-baru.m4a` — salinan lagu terpisah (tidak wajib diunggah)
+- `og-image-2027.jpg` — gambar pratinjau/thumbnail WhatsApp (1200×630)
