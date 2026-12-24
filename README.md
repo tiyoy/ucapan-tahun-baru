@@ -31,6 +31,6 @@ di domain itu) atau repo GitHub Pages baru.
 
 ## Berkas
 
-- `index.html` — seluruh halaman + lagu tersemat (satu berkas, ±360 KB)
-- `lagu-tahun-baru.m4a` — salinan lagu terpisah (tidak wajib diunggah)
+- `index.html` — seluruh halaman (±44 KB)
+- `lagu-tahun-baru.m4a` — lagu latar (wajib ikut diunggah)
 - `og-image-2027.jpg` — gambar pratinjau/thumbnail WhatsApp (1200×630)
